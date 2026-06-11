@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Project Tracker -- Checklist</title>
+        <link rel="stylesheet" href="styles.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <img src="images/hackClubLogoRed.svg">
+                <a href="index.html">Dashboard</a>
+                <a href="hackclub.html">Projects</a>
+                <a href="checklist.html">Checklist</a>
+                <a href="edit.html">Upload/Edit</a>
+            </nav>
+        </header>
+
+        <div class="layout">
+
+            <!-- LEFT: Programs -->
+            <div class="panel">
+                <h3>Programs</h3>
+                <div id="programList"></div>
+            </div>
+
+            <!-- MIDDLE: Projects -->
+            <div class="panel">
+                <h3>Projects</h3>
+                <div id="projectList"></div>
+            </div>
+
+            <!-- RIGHT: Checklist -->
+            <div class="panel">
+                <h3>Checklist</h3>
+
+                <select id="filterSelect" class="checklist-filter">
+                    <option value="all">All Tasks</option>
+                    <option value="incomplete">Incomplete</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <div id="checklist"></div>
+
+                <div style="margin-top: 10px;" class="checklist2">
+                    <input id="newTask" placeholder="New task..." />
+                    <button id="addTaskBtn">Add</button>
+                </div>
+                <button id="downloadBtn">Download JSON</button>
+            </div>        
+        </div>
+
+        <script>
+            let data = null;
+            let currentProgram = null;
+            let currentProject = null;
+            let currentFilter = "all";
+            
+            /* ---------------- LOAD DATA ---------------- */
+            fetch("projects.json")
+                .then(res => res.json())
+                .then(json => {
+                    data = json;
+                    renderPrograms();
+                });
+            
+            /* ---------------- PROGRAMS ---------------- */
+            function renderPrograms() {
+                const el = document.getElementById("programList");
+                el.innerHTML = "";
+            
+                data.programs.forEach(program => {
+                    const div = document.createElement("div");
+                    div.textContent = program.name;
+                
+                    div.onclick = () => {
+                        currentProgram = program;
+                        currentProject = null;
+                        renderProjects();
+                        clearChecklist();
+                    };
+                
+                    el.appendChild(div);
+                });
+            }
+
+            /* ---------------- PROJECTS ---------------- */
+            function renderProjects() {
+                const el = document.getElementById("projectList");
+                el.innerHTML = "";
+            
+                if (!currentProgram) return;
+            
+                currentProgram.projects.forEach(project => {
+                    const div = document.createElement("div");
+                    div.textContent = project.name;
+                
+                    div.onclick = () => {
+                        currentProject = project;
+                    
+                        if (!currentProject.checklist) {
+                            currentProject.checklist = [];
+                        }
+                    
+                        renderChecklist();
+                    };
+                
+                    el.appendChild(div);
+                });
+            }
+
+            /* ---------------- CHECKLIST ---------------- */
+            function renderChecklist() {
+                const el = document.getElementById("checklist");
+                el.innerHTML = "";
+            
+                if (!currentProject) return;
+            
+                const list = currentProject.checklist || [];
+            
+                const filtered = list.filter(item => {
+                    if (currentFilter === "all") return true;
+                    if (currentFilter === "completed") return item.done;
+                    if (currentFilter === "incomplete") return !item.done;
+                    return true;
+                });
+            
+                /* -------- progress -------- */
+                const done = list.filter(i => i.done).length;
+            
+                const progress = document.createElement("div");
+                progress.className = "progress";
+                progress.textContent = `${done}/${list.length} completed`;
+                el.appendChild(progress);
+            
+                /* -------- items -------- */
+                filtered.forEach((item) => {
+                    const row = document.createElement("div");
+                    row.className = "check-row";
+                
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = item.done;
+                
+                    checkbox.onchange = () => {
+                        item.done = checkbox.checked;
+                        syncData();
+                        renderChecklist();
+                    };
+                
+                    const text = document.createElement("span");
+                    text.textContent = item.text;
+                
+                    if (item.done) {
+                        text.classList.add("done");
+                    }
+                
+                    const del = document.createElement("button");
+                    del.textContent = "X";
+                    del.className = "delete-btn";
+                
+                    del.onclick = () => {
+                        const index = currentProject.checklist.indexOf(item);
+                        if (index !== -1) {
+                            currentProject.checklist.splice(index, 1);
+                            syncData();
+                            renderChecklist();
+                        }
+                    };
+                
+                    row.appendChild(checkbox);
+                    row.appendChild(text);
+                    row.appendChild(del);
+                
+                    el.appendChild(row);
+                });
+            }
+
+            /* ---------------- ADD TASK ---------------- */
+            document.getElementById("addTaskBtn").addEventListener("click", () => {
+                if (!currentProject) return;
+            
+                const input = document.getElementById("newTask");
+                const text = input.value.trim();
+            
+                if (!text) return;
+            
+                if (!currentProject.checklist) {
+                    currentProject.checklist = [];
+                }
+            
+                currentProject.checklist.push({
+                    text,
+                    done: false
+                });
+            
+                input.value = "";
+                syncData();
+                renderChecklist();
+            });
+
+            /* ---------------- FILTER ---------------- */
+            document.getElementById("filterSelect").addEventListener("change", (e) => {
+                currentFilter = e.target.value;
+                renderChecklist();
+            });
+
+            /* ---------------- SYNC ---------------- */
+            function syncData() {
+                const prog = data.programs.find(p => p.id === currentProgram?.id);
+                if (!prog) return;
+            
+                const proj = prog.projects.find(p => p.id === currentProject?.id);
+                if (!proj) return;
+            
+                proj.checklist = currentProject.checklist;
+            }
+
+            /* ---------------- CLEAR ---------------- */
+            function clearChecklist() {
+                document.getElementById("checklist").innerHTML = "";
+            }
+
+            /* ---------------- DOWNLOAD JSON ---------------- */
+            document.getElementById("downloadBtn").addEventListener("click", () => {
+                const blob = new Blob(
+                    [JSON.stringify(data, null, 2)],
+                    { type: "application/json" }
+                );
+            
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "projects.json";
+                a.click();
+            
+                URL.revokeObjectURL(a.href);
+            });
+        </script>
+
+    </body>
+</html>

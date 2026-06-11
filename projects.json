@@ -1,0 +1,197 @@
+{
+"programs": [
+{
+"name": "Stasis",
+"id": "stasis",
+"projects": [
+{
+"id": "stopwatch",
+"name": "Desktop Stopwatch",
+"status": "finished",
+"time": 13,
+"cost": 20,
+"image": "images/stopwatch.jpeg",
+"description": "A small desktop stopwatch with a 4-digit 7-segment display, ESP32-C3, and a button for Start/Pause and Reset.",
+"journal": "journals/Desktop-Stopwatch-JOURNAL.md",
+"bom": "stopwatch-bom",
+"github": "https://github.com/anadskman/desktop-stopwatch",
+"projectLink": "https://stasis.hackclub.com/dashboard/projects/cmnd0emfb00n001r0ueumivf0",
+"checklist": [ 
+  { "text": "Design schematic", "done": true },
+  { "text": "Order parts", "done": true }
+]
+},
+{
+"id": "surfnas",
+"name": "SurfNAS",
+"status": "finished",
+"time": 32,
+"cost": 76,
+"image": "images/surfnas.jpeg",
+"description": "A home server using a Raspberry Pi, SSD, OLED, button, and cooling fan.",
+"journal": "journals/SurfNAS-JOURNAL.md",
+"bom": "surfnas-bom",
+"github": "https://github.com/anadskman/SurfNAS",
+"projectLink": "https://stasis.hackclub.com/dashboard/projects/cmmhrcvjq00hd01mpc438q6i8"
+},
+{
+"id": "cnc",
+"name": "Mini Desktop CNC Machine",
+"status": "in-progress",
+"time": 23,
+"cost": 175,
+"image": "images/cnc.png",
+"description": "3-axis desktop CNC using leadscrews, linear bearings, and a 755 spindle.",
+"journal": "journals/CNC-JOURNAL.md",
+"bom": "cnc-bom",
+"github": "https://github.com/anadskman/Desktop-CNC-Machine",
+"projectLink": "https://stasis.hackclub.com/dashboard/projects/cmnc1juje001301k4atdt20j6"
+},
+{
+"id": "water",
+"name": "Water Dispenser",
+"status": "in-progress",
+"time": 15,
+"cost": 52,
+"image": "images/water.png",
+"description": "Water dispenser capable of mixing water with flavouring.",
+"journal": "journals/Water-JOURNAL.md",
+"bom": "water-bom",
+"github": "https://github.com/anadskman/Water-Dispenser",
+"projectLink": "https://stasis.hackclub.com/dashboard/projects/cmofj7cwt014f01qb3yd0yomu"
+},
+{
+"id": "plane",
+"name": "RC Airplane",
+"status": "in-progress",
+"time": 17,
+"cost": 90,
+"image": "images/plane.png",
+"description": "Fully 3D printed RC airplane designed from scratch in Fusion 360.",
+"journal": "journals/Plane-JOURNAL.md",
+"bom": "plane-bom",
+"github": "https://github.com/anadskman/RC-Airplane",
+"projectLink": "https://stasis.hackclub.com/dashboard/projects/cmpjw3fqx04go01mrs8g09qq1"
+},
+{
+"id": "bsp",
+"name": "Bench Power Supply",
+"status": "in-progress",
+"time": 3,
+"cost": 0,
+"image": "images/bsp.png",
+"description": "Bench power supply capable of 0-30V DC and 0-5A.",
+"journal": "journals/BSP-JOURNAL.md",
+"bom": "bsp-bom",
+"github": "https://github.com/anadskman/BSP",
+"projectLink": "https://stasis.hackclub.com/dashboard/projects/cmoyilpeq00e901mfs4zqfnms"
+}
+]
+},
+
+{
+  "name": "Blueprint",
+  "id": "blueprint",
+  "projects": [
+    {
+      "id": "macropad",
+      "name": "Jason's MacroPad",
+      "status": "finished",
+      "time": 8,
+      "cost": 20,
+      "image": "images/macropad.jpeg",
+      "description": "My first keyboard project. It has 4 keys: select all, cut, copy, and paste. It also includes an OLED screen and rotary encoder. The encoder controls volume and the OLED displays text.",
+      "journal": "journals/MacroPad-JOURNAL.md",
+      "bom": "macropad-bom",
+      "github": "https://github.com/anadskman/Jasons-MacroPad",
+      "projectLink": "https://blueprint.hackclub.com/projects/7968"
+    },
+    {
+      "id": "jukebox",
+      "name": "Jason's Jukebox",
+      "status": "finished",
+      "time": 17,
+      "cost": 24,
+      "image": "images/jukebox.jpeg",
+      "description": "A Minecraft-style jukebox that uses RFID cards as music discs and plays audio through a DFPlayer. Powered by an ESP32-C3 SuperMini.",
+      "journal": "journals/Jukebox-JOURNAL.md",
+      "bom": "jukebox-bom",
+      "github": "https://github.com/anadskman/Jasons-Jukebox",
+      "projectLink": "https://blueprint.hackclub.com/projects/8085"
+    },
+    {
+      "id": "shamrock",
+      "name": "Solas Sense Shamrock Lamp",
+      "status": "finished",
+      "time": 10,
+      "cost": 33,
+      "image": "images/shamrock.jpeg",
+      "description": "A shamrock-shaped lamp using RGB LEDs and an LDR. The brightness automatically adjusts based on the room lighting.",
+      "journal": "journals/Shamrock-JOURNAL.md",
+      "bom": "shamrock-bom",
+      "github": "https://github.com/anadskman/Solas-Sense-Shamrock",
+      "projectLink": "https://blueprint.hackclub.com/projects/9080"
+    },
+    {
+      "id": "extractor",
+      "name": "Soldering Fume Extractor",
+      "status": "finished",
+      "time": 18,
+      "cost": 28,
+      "image": "images/extractor.jpeg",
+      "description": "A compact fume extractor designed to remove soldering fumes from the workspace.",
+      "journal": "journals/Extractor-JOURNAL.md",
+      "bom": "extractor-bom",
+      "github": "https://github.com/anadskman/Soldering-Fume-Extractor",
+      "projectLink": "https://blueprint.hackclub.com/projects/11176"
+    }
+  ]
+},
+
+{
+  "name": "Flavortown",
+  "id": "flavortown",
+  "projects": [
+    {
+      "id": "floating",
+      "name": "Floating Stopwatch",
+      "status": "finished",
+      "time": 1,
+      "cost": 0,
+      "image": "images/stopwatch.png",
+      "description": "A simple Python stopwatch that floats above other windows and supports keyboard shortcuts.",
+      "journal": "journals/Floating-JOURNAL.md",
+      "bom": "floating-bom",
+      "github": "https://github.com/anadskman/Floating-Stopwatch",
+      "projectLink": "https://flavortown.hackclub.com/projects/11174"
+    },
+    {
+      "id": "portfolio",
+      "name": "Hackclub Portfolio",
+      "status": "finished",
+      "time": 4,
+      "cost": 0,
+      "image": "images/portfolio.png",
+      "description": "A portfolio website displaying all Hack Club projects. Projects are organized by program and presented with a space-themed design.",
+      "journal": "journals/Portfolio-JOURNAL.md",
+      "bom": "portfolio-bom",
+      "github": "https://github.com/anadskman/Hackclub-Portfolio",
+      "projectLink": "https://flavortown.hackclub.com/projects/11601"
+    },
+    {
+      "id": "fakeos",
+      "name": "FakeOS",
+      "status": "finished",
+      "time": 6,
+      "cost": 0,
+      "image": "images/fakeos.png",
+      "description": "A browser-based desktop environment inspired by macOS, built with HTML, CSS, and JavaScript.",
+      "journal": "journals/Fakeos-JOURNAL.md",
+      "bom": "FakeOS-bom",
+      "github": "https://github.com/anadskman/FakeOS",
+      "projectLink": "https://flavortown.hackclub.com/projects/12131"
+    }
+  ]
+}
+]
+}

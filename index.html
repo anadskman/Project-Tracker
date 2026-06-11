@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Project Tracker</title>
+        <link rel="stylesheet" href="styles.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <img src="images/hackClubLogoRed.svg">
+                <a href="index.html">Dashboard</a>
+                <a href="hackclub.html">Projects</a>
+                <a href="checklist.html">Checklist</a>
+                <a href="edit.html">Upload/Edit</a>
+            </nav>
+        </header>
+
+        <div class="dashboard" id="dashboard">
+
+            <div class="stats">
+                <div class="stat">
+                    <h3 id="totalProjects">0</h3>
+                    <p>Projects</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="activeProjects">0</h3>
+                    <p>In Progress</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="finishedProjects">0</h3>
+                    <p>Completed</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="totalCost">0</h3>
+                    <p>Cost</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="totalTime">0</h3>
+                    <p>Time</p>
+                </div>
+            </div>
+
+            <select id="filter">
+                <option value="all">All Projects</option>
+                <option value="in-progress">In Progress</option>
+                <option value="finished">Completed</option>
+                <option value="high-cost">High Cost</option>
+                <option value="low-cost">Low Cost</option>
+            </select>
+
+<!--
+            <div class="projects-div">
+                    Stasis
+                <details open>
+                    <summary>Stasis</summary>
+                
+                    <div class="project stasis das" data-status="finished" data-cost="20" data-time="13">
+                        <a href="hackclub.html#stopwatch">
+                            <img src="images/stopwatch.jpeg" alt="stopwatch" class="project-img">
+                            <h2>Desktop Stopwatch</h2>
+                            <h3>A small desktop stopwatch with: 
+                                4-digit 7-segment display ESP32-C3 button: 
+                                Start / Pause Hold 2 Seconds - Reset</h3>
+                        </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://stasis.hackclub.com/dashboard/projects/cmnd0emfb00n001r0ueumivf0" target="_blank">View On Stasis</a>
+                            <a class="github" href="https://github.com/anadskman/desktop-stopwatch" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="project stasis das" data-status="finished" data-cost="76" data-time="32">
+                        <a href="hackclub.html#surfnas">
+                            <img src="images/surfnas.jpeg" alt="surfnas" class="project-img">
+                            <h2>SurfNAS</h2>
+                            <h3>A home Server using a RPI, SSD, oled, button, and a fan</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://stasis.hackclub.com/dashboard/projects/cmmhrcvjq00hd01mpc438q6i8" target="_blank">View On Stasis</a>
+                            <a class="github" href="https://github.com/anadskman/SurfNAS" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+                    <div class="project stasis das" data-status="in-progress" data-cost="175" data-time="23">
+                        <a href="hackclub.html#cnc">
+                            <img src="images/cnc.png" alt="cnc" class="project-img">
+                            <h2>Mini Desktop CNC Machine</h2>
+                            <h3>Uses 3 axis' x, y, z. 
+                                It has a 755 spindle and moves with leadscrews and linear bearings</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://stasis.hackclub.com/dashboard/projects/cmnc1juje001301k4atdt20j6" target="_blank">View On Stasis</a>
+                            <a class="github" href="https://github.com/anadskman/Desktop-CNC-Machine" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator in-progress"></span>
+                            <span class="status-label">In Progress</span>
+                        </div>
+                    </div>
+                    <div class="project stasis das" data-status="in-progress" data-cost="52" data-time="15">
+                        <a href="hackclub.html#water">
+                            <img src="images/water.png" alt="water dispenser" class="project-img">
+                            <h2>Water Dispenser</h2>
+                            <h3>A water dispenser that can dispense water mixed with flavouring like blackcurrent</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://stasis.hackclub.com/dashboard/projects/cmofj7cwt014f01qb3yd0yomu" target="_blank">View On Stasis</a>
+                            <a class="github" href="https://github.com/anadskman/Water-Dispenser" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator in-progress"></span>
+                            <span class="status-label">In Progress</span>
+                        </div>
+                    </div>
+                    <div class="project stasis das" data-status="in-progress" data-cost="90" data-time="17">
+                        <a href="hackclub.html#plane">
+                            <img src="images/plane.png" alt="rc airplane" class="project-img">
+                            <h2>RC Airplane</h2>
+                            <h3>A fully 3D printed RC airplane designed from scratch in Fusion 360.</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://stasis.hackclub.com/dashboard/projects/cmpjw3fqx04go01mrs8g09qq1" target="_blank">View On Stasis</a>
+                            <a class="github" href="https://github.com/anadskman/RC-Airplane" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator in-progress"></span>
+                            <span class="status-label">In Progress</span>
+                        </div>
+                    </div>
+
+                    <div class="project stasis das" data-status="in-progress" data-cost="" data-time="3">
+                        <a href="hackclub.html#bsp">
+                            <img src="images/bsp.png" alt="bench power supply" class="project-img">
+                            <h2>Bench Power Supply (BSP)</h2>
+                            <h3>A Small Bench Power Supply capable of 0-30V DC and 0-5A</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://stasis.hackclub.com/dashboard/projects/cmoyilpeq00e901mfs4zqfnms" target="_blank">View On Stasis</a>
+                            <a class="github" href="https://github.com/anadskman/BSP" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator in-progress"></span>
+                            <span class="status-label">In Progress</span>
+                        </div>
+                    </div>
+                </details>
+
+                    Blueprint
+                <details open>
+                    <summary>Blueprint</summary>
+
+                    <div class="project blueprint das" data-status="finished" data-cost="20" data-time="8">
+                        <a href="hackclub.html#macropad">
+                            <img src="images/macropad.jpeg" alt="macropad" class="project-img">
+                            <h2>Jason's MacroPad</h2>
+                            <h3>My first keyboard project. It has 4 keys, 'select all', 'cut', 'copy', and 'paste'.
+                                I added a oled screen and a rotary encoder, the encoder 
+                                controls volume and the oled is to display any text</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://blueprint.hackclub.com/projects/7968" target="_blank">View On Blueprint</a>
+                            <a class="github" href="https://github.com/anadskman/Jasons-MacroPad" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="project blueprint das" data-status="finished" data-cost="24" data-time="17">
+                        <a href="hackclub.html#jukebox">
+                            <img src="images/jukebox.jpeg" alt="jukebox" class="project-img">
+                            <h2>Jason's Jukebox</h2>
+                            <h3>A minecraft style jukebox, uses a RFID reader and card(the disk).
+                                Then plays music through a DFPlayer.
+                                This is powered by a esp32-c3 supermini</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://blueprint.hackclub.com/projects/8085" target="_blank">View On Blueprint</a>
+                            <a class="github" href="https://github.com/anadskman/Jasons-Jukebox" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="project blueprint das" data-status="finished" data-cost="33" data-time="10">
+                        <a href="hackclub.html#shamrock">
+                            <img src="images/shamrock.jpeg" alt="lamp" class="project-img">
+                            <h2>Solas Sense Shamrock Lamp</h2>
+                            <h3>Im making a small lamp with rgb leds and ldr.
+                                if the room is bright so will the leds and if the room is dim so are the leds
+                            </h3>
+                        </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://blueprint.hackclub.com/projects/9080" target="_blank">View On Blueprint</a>
+                            <a class="github" href="https://github.com/anadskman/Solas-Sense-Shamrock" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="project blueprint das" data-status="finished" data-cost="28" data-time="18">
+                        <a href="hackclub.html#extractor">
+                            <img src="images/extractor.jpeg" alt="extractor" class="project-img">
+                            <h2>Soldering Fume Extractor</h2>
+                            <h3>A Fume extractor for soldering.</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://blueprint.hackclub.com/projects/11176" target="_blank">View On Blueprint</a>
+                            <a class="github" href="https://github.com/anadskman/Soldering-Fume-Extractor" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+                </details>
+
+                    Flavortown
+                <details open>
+                    <summary>Flavortown</summary>
+
+                    <div class="project flavortown das" data-status="finished" data-cost="0" data-time="1">
+                        <a href="hackclub.html#floating">
+                            <img src="images/stopwatch.png" alt="floating" class="project-img">
+                            <h2>Floating Stopwatch</h2>
+                            <h3>A simple python stopwatch that sits anywhere on screen, is simple and uses hotkeys</h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://flavortown.hackclub.com/projects/11174" target="_blank">View On Flavortown</a>
+                            <a class="github" href="https://github.com/anadskman/Floating-Stopwatch" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="project flavortown das" data-status="finished" data-cost="0" data-time="5">
+                        <a href="hackclub.html#portfolio">
+                            <img src="images/portfolio.png" alt="portfolio" class="project-img">
+                            <h2>Hackclub Portfolio</h2>
+                            <h3>Simple Portfolio to display all my hackclub projects. 
+                                Split Up in Categories for each site(Construct, Blueprint, and Flavortown)<br>
+                                Space Themed:<br>
+                                This is space themed,<br>
+                                be aware of meteors!
+                            </h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://flavortown.hackclub.com/projects/11601" target="_blank">View On Flavortown</a>
+                            <a class="github" href="https://github.com/anadskman/Hackclub-Portfolio" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="project flavortown das" data-status="finished" data-cost="0" data-time="6">
+                        <a href="hackclub.html#fakeos">
+                            <img src="images/fakeos.png" alt="fakeos" class="project-img">
+                            <h2>FakeOS</h2>
+                            <h3>FakeOS is a browser based, 
+                                on macOS inspired desktop environment built with HTML, CSS, and JavaScript.
+                            </h3>
+                            </a>
+                        <div class="links">
+                            <a class="hackclub" href="https://flavortown.hackclub.com/projects/12131" target="_blank">View On Flavortown</a>
+                            <a class="github" href="https://github.com/anadskman/FakeOS" target="_blank">View Github</a>
+                        </div>
+                        <div class="status">
+                            <span class="status-indicator finished"></span>
+                            <span class="status-label">Completed</span>
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+-->
+        
+            <div class="projects-div" id="projectsContainer"></div>
+        </div>
+<!-- Projects -->
+        <script>
+            fetch("projects.json")
+              .then(res => res.json())
+              .then(data => {
+                renderDashboard(data);
+                updateStats(data);
+              });
+          
+            function renderDashboard(data) {
+            
+              const container = document.getElementById("projectsContainer");
+            
+              container.innerHTML = "";
+            
+              data.programs.forEach(program => {
+            
+                const details = document.createElement("details");
+                details.open = true;
+            
+                details.innerHTML = `
+                  <summary>${program.name}</summary>
+                `;
+            
+                program.projects.forEach(project => {
+                
+                  const projectDiv = document.createElement("div");
+                
+                  projectDiv.className =
+                    `project ${program.id} das`;
+                
+                  projectDiv.dataset.status = project.status;
+                  projectDiv.dataset.cost = project.cost;
+                  projectDiv.dataset.time = project.time;
+                
+                  projectDiv.innerHTML = `
+                    <a href="hackclub.html#${project.id}">
+                      <img src="${project.image}" class="project-img">
+                      <h2>${project.name}</h2>
+                      <h3>${project.description}</h3>
+                    </a>
+                
+                    <div class="links">
+                      <a class="hackclub"
+                         href="${project.projectLink}"
+                         target="_blank">
+                         View On ${program.name}
+                      </a>
+                  
+                      <a class="github"
+                         href="${project.github}"
+                         target="_blank">
+                         View Github
+                      </a>
+                    </div>
+                
+                    <div class="status">
+                      <span class="status-indicator ${project.status}"></span>
+                    
+                      <span class="status-label">
+                        ${
+                          project.status === "finished"
+                            ? "Completed"
+                            : "In Progress"
+                        }
+                      </span>
+                    </div>
+                  `;
+                
+                  details.appendChild(projectDiv);
+                
+                });
+            
+                container.appendChild(details);
+            
+              });
+          
+            }
+        </script>
+
+<!-- Filter -->
+        <script>
+            const filter = document.getElementById("filter");
+
+            filter.addEventListener("change", () => {
+            
+                const projects = document.querySelectorAll(".project");
+            
+                const value = filter.value;
+            
+                projects.forEach(project => {
+                    const status = project.dataset.status;
+                    const cost = Number(project.dataset.cost || 0);
+                
+                    let show = false;
+                
+                    if (value === "all") show = true;
+                    else if (value === status) show = true;
+                    else if (value === "high-cost" && cost >= 50) show = true;
+                    else if (value === "low-cost" && cost < 50) show = true;
+                
+                    project.style.display = show ? "block" : "none";
+                });
+            });
+        </script>
+
+<!--Stats-->
+        <script>
+            function updateStats() {
+                const projects = document.querySelectorAll(".project");
+
+                let total = 0;
+                let active = 0;
+                let finished = 0;
+                let totalCost = 0;
+                let totalTime = 0;
+
+                projects.forEach(p => {
+                    total++;
+                
+                    const status = p.dataset.status;
+                    const cost = Number(p.dataset.cost || 0);
+                    const time = Number(p.dataset.time || 0);
+                
+                    if (status === "in-progress") active++;
+                    if (status === "finished") finished++;
+                
+                    totalCost += cost;
+                    totalTime += time;
+                });
+            
+                document.getElementById("totalProjects").textContent = total;
+                document.getElementById("activeProjects").textContent = active;
+                document.getElementById("finishedProjects").textContent = finished;
+                document.getElementById("totalCost").textContent = "€" + totalCost;
+                document.getElementById("totalTime").textContent = totalTime + "h";
+            }
+
+            updateStats();
+        </script>
+    </body>
+</html>

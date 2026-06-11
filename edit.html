@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Project Tracker -- Upload/Edit</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <img src="images/hackClubLogoRed.svg">
+                <a href="index.html">Dashboard</a>
+                <a href="hackclub.html">Projects</a>
+                <a href="checklist.html">Checklist</a>
+                <a href="edit.html">Upload/Edit</a>
+            </nav>
+        </header>
+
+        <div class="layout">
+            
+            <!------- LEFT: Programs ------->
+            <div class="panel">
+              <h3>Programs</h3>
+              <div id="programList"></div>
+              <button id="addProgramBtn">+ Add Program</button>
+            </div>
+
+            <!------- MIDDLE: Projects ------->
+            <div class="panel">
+              <h3>Projects</h3>
+              <div id="projectList"></div>
+              <button id="addProjectBtn">+ New Project</button>
+            </div>
+
+            <!------- RIGHT: Editor ------->
+            <div class="panel">
+                <h3>Editor</h3>
+                <div class="project editor hidden" id="editorCard">
+                
+                    <img id="editImage" class="img" />
+                    <input type="file" id="imageUpload" accept="image/*">
+                    <div class="info">
+                    
+                        <h2>
+                            <input id="name" placeholder="Project name" />
+                        </h2>
+                    
+                        <h2>
+                            Total Time:
+                            <span class="time">
+                                <input id="time" type="number" />
+                                h
+                            </span>
+                        </h2>
+                    
+                        <h3>
+                            <textarea id="description" placeholder="Description"></textarea>
+                        </h3>
+                    
+                        <h2>
+                            Total Cost:
+                            <span class="cost">
+                                €
+                                <input id="cost" type="number" />
+                            </span>
+                        </h2>
+
+                        <h3>
+                            Project Link
+                            <input id="projectLink" placeholder="https://..." />
+                        </h3>
+
+                        <h3>
+                            Github Link
+                            <input id="githubLink" placeholder="https://github.com/..." />
+                        </h3>
+
+                        <h3>
+                            Journal Path
+                            <input id="journal" placeholder="journals/PROJECT-JOURNAL.md" />
+                        </h3>
+
+                        <h3>
+                            BOM Table ID
+                            <input id="bom" placeholder="project-bom" />
+                        </h3>
+
+                        <h2>
+                            <select id="status" class="status">
+                                <option value="in-progress">In Progress</option>
+                                <option value="finished">Completed</option>
+                            </select>
+                        </h2>
+
+                    </div>
+                
+                    <div class="journal">
+                        <details>
+                            <summary>View Journal</summary>
+                        
+                            <div class="zero-md-scroll">
+                                <zero-md id="journalPreview"></zero-md>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="bom">
+                        <details>
+                            <summary>View Bill of Materials (BOM)</summary>
+                        
+                            <div class="zero-md-scroll">
+                                <table id="bomPreview"></table>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="links">
+                        <a class="hackclub" id="linkBtn" target="_blank">View Project</a>
+                        <a class="github" id="githubBtn" target="_blank">View Github</a>
+                    </div>
+
+                    <button id="saveBtn" class="save">Save Changes</button>
+
+                    <!------- DELETE LATEEEERRRRR ------->
+                    <button onclick="downloadJSON()">Save to JSON file</button>
+                
+                </div>
+            </div>
+
+        </div>
+    
+        <script>
+            let data = null;
+            let currentProgram = null;
+            let currentProject = null;
+
+            fetch("projects.json")
+                .then(res => res.json())
+                .then(json => {
+                    data = json;
+                    renderPrograms();
+                });
+            
+            function renderPrograms() {
+
+                const el = document.getElementById("programList");
+            
+                el.innerHTML = "";
+            
+                data.programs.forEach(program => {
+                    const div = document.createElement("div");
+                    div.textContent = program.name;
+                
+                    div.onclick = () => {
+                        console.log("Program clicked:", program);
+                    
+                        currentProgram = program;
+                    
+                        console.log("Calling renderProjects...");
+                        renderProjects();
+                    };
+                
+                    el.appendChild(div);
+                });
+            }
+
+            function renderProjects() {
+
+                const el = document.getElementById("projectList");
+            
+                el.innerHTML = "";
+            
+                if (!currentProgram) return;
+            
+                currentProgram.projects.forEach(project => {
+                    const div = document.createElement("div");
+                    div.textContent = project.name;
+
+                    div.classList.add("project");
+                
+                    div.onclick = () => {
+                        currentProject = project;
+                        loadEditor();
+                    };
+                
+                    el.appendChild(div);
+                });
+            }
+
+            function clearEditor() {
+                document.getElementById("editorCard").classList.add("hidden");
+            }
+
+            function loadEditor() {
+                if (!currentProject) return;
+            
+                const editor = document.getElementById("editorCard");
+            
+                editor.classList.remove("stasis", "blueprint", "flavortown");
+            
+                if (currentProgram?.id) {
+                    editor.classList.add(currentProgram.id);
+                }
+            
+                editor.classList.remove("hidden");
+
+                document.getElementById("status").value =
+                    currentProject.status || "in-progress";
+
+                document.getElementById("projectLink").value =
+                    currentProject.projectLink || "";
+
+                document.getElementById("githubLink").value =
+                    currentProject.github || "";
+
+                document.getElementById("journal").value =
+                    currentProject.journal || "";
+
+                document.getElementById("journalPreview")
+                    .setAttribute("src", currentProject.journal || "");
+
+                document.getElementById("bom").value =
+                    currentProject.bom || "";
+            
+                document.getElementById("editImage").src =
+                    currentProject.image || "images/placeholder.png";
+            
+                document.getElementById("name").value =
+                    currentProject.name || "";
+            
+                document.getElementById("time").value =
+                    currentProject.time || "";
+            
+                document.getElementById("cost").value =
+                    currentProject.cost || "";
+            
+                document.getElementById("description").value =
+                    currentProject.description || "";
+            
+                document.getElementById("projectLink").addEventListener("input", e => {
+                    document.getElementById("linkBtn").href = e.target.value;
+                });
+                
+                document.getElementById("githubLink").addEventListener("input", e => {
+                    document.getElementById("githubBtn").href = e.target.value;
+                });
+            }
+
+            document.getElementById("saveBtn").addEventListener("click", () => {
+            
+                if (!currentProject) return;
+            
+                currentProject.name =
+                    document.getElementById("name").value;
+            
+                currentProject.time =
+                    Number(document.getElementById("time").value);
+            
+                currentProject.cost =
+                    Number(document.getElementById("cost").value);
+            
+                currentProject.description =
+                    document.getElementById("description").value;
+            
+                currentProject.github =
+                    document.getElementById("githubLink").value;
+
+                currentProject.projectLink =
+                    document.getElementById("projectLink").value;
+
+                currentProject.journal =
+                    document.getElementById("journal").value;
+
+                currentProject.bom =
+                    document.getElementById("bom").value;
+
+                currentProject.status =
+                    document.getElementById("status").value;
+            
+                alert("Saved");
+
+                renderProjects();
+            });
+
+            function downloadJSON() {
+                const blob = new Blob(
+                    [JSON.stringify(data, null, 2)],
+                    { type: "application/json" }
+                );
+            
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "projects.json";
+                a.click();
+            }
+
+                document.getElementById("addProgramBtn").addEventListener("click", () => {
+                
+                    const name = prompt("Program name?");
+                
+                    if (!name) return;
+                
+                    const id = name
+                        .toLowerCase()
+                        .replace(/\s+/g, "-");
+                
+                    const program = {
+                        name,
+                        id,
+                        projects: []
+                    };
+                
+                    data.programs.push(program);
+                
+                    renderPrograms();
+                
+                });
+
+                document.getElementById("addProjectBtn").addEventListener("click", () => {
+                
+                    if (!currentProgram) {
+                        alert("Select a program first");
+                        return;
+                    }
+                
+                    const name = prompt("Project name?");
+                
+                    if (!name) return;
+                
+                    const project = {
+                        id: name.toLowerCase().replace(/\s+/g, "-"),
+                        name: name,
+                        status: "in-progress",
+                        time: 0,
+                        cost: 0,
+                        image: "images/placeholder.png",
+                        description: "",
+                        journal: "",
+                        bom: "",
+                        github: "",
+                        projectLink: ""
+                    };
+                
+                    currentProgram.projects.push(project);
+                
+                    currentProject = project;
+
+                    renderProjects();
+                    loadEditor();
+                
+                });
+
+            const imageUpload = document.getElementById("imageUpload");
+
+            imageUpload.addEventListener("change", (e) => {
+            
+                if (!currentProject) return;
+            
+                const file = e.target.files[0];
+            
+                if (!file) return;
+            
+                const reader = new FileReader();
+            
+                reader.onload = function(event) {
+                
+                    const imageData = event.target.result;
+                
+                    document.getElementById("editImage").src = imageData;
+                
+                    currentProject.image = imageData;
+                };
+            
+                reader.readAsDataURL(file);
+            });
+        </script>
+
+    </body>
+</html>
